@@ -1,0 +1,3 @@
+from math import prod;from itertools import groupby as G
+s=lambda f,p:(lambda L:sum([sum,prod][(o:=next(L[-1][c]for c in C if L[-1][c]in'+*'))!='+'](([int(''.join(L[r][c]for r in range(len(L)-1)if'/'<L[r][c]<':'))for c in C if any('/'<L[r][c]<':'for r in range(len(L)-1))]if p else[int(''.join(L[r][c]for c in C).strip())for r in range(len(L)-1)if''.join(L[r][c]for c in C).strip()]))for C in[[c for c,_ in g]for k,g in G(enumerate([all(x[i]==' 'for x in L)for i in range(len(L[0]))]),key=lambda x:x[1])if not k]))((lambda T:[x.ljust(max(map(len,T)))for x in T])(open(f).read().rstrip('\n').split('\n')))
+print(s("sample.txt",0),s("input.txt",0),s("sample.txt",1),s("input.txt",1))
